@@ -29,11 +29,18 @@ export function SiteFooter() {
           Housing
         </Link>
         <Link
-          to="/democracy"
+          to="/direct-democracy"
           className="underline decoration-border underline-offset-4 hover:text-accent"
           activeProps={{ className: "text-fg" }}
         >
-          Direct democracy
+          Direct Democracy
+        </Link>
+        <Link
+          to="/vote-with-your-feet"
+          className="underline decoration-border underline-offset-4 hover:text-accent"
+          activeProps={{ className: "text-fg" }}
+        >
+          Vote with your feet
         </Link>
       </nav>
     </footer>

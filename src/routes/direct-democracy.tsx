@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "@/components/site-footer";
 import { asset } from "@/lib/asset";
 
-export const Route = createFileRoute("/democracy")({ component: Home });
+export const Route = createFileRoute("/direct-democracy")({ component: Home });
 
 const sections = [
   {

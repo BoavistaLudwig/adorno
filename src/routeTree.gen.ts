@@ -10,18 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DemocracyRouteImport } from './routes/democracy'
+import { Route as DirectDemocracyRouteImport } from './routes/direct-democracy'
 import { Route as HousingRouteImport } from './routes/housing'
 import { Route as MigrationRouteImport } from './routes/migration'
+import { Route as VoteWithYourFeetRouteImport } from './routes/vote-with-your-feet'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DemocracyRoute = DemocracyRouteImport.update({
-  id: '/democracy',
-  path: '/democracy',
+const DirectDemocracyRoute = DirectDemocracyRouteImport.update({
+  id: '/direct-democracy',
+  path: '/direct-democracy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HousingRoute = HousingRouteImport.update({
@@ -34,39 +35,64 @@ const MigrationRoute = MigrationRouteImport.update({
   path: '/migration',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VoteWithYourFeetRoute = VoteWithYourFeetRouteImport.update({
+  id: '/vote-with-your-feet',
+  path: '/vote-with-your-feet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/democracy': typeof DemocracyRoute
+  '/direct-democracy': typeof DirectDemocracyRoute
   '/housing': typeof HousingRoute
   '/migration': typeof MigrationRoute
+  '/vote-with-your-feet': typeof VoteWithYourFeetRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/democracy': typeof DemocracyRoute
+  '/direct-democracy': typeof DirectDemocracyRoute
   '/housing': typeof HousingRoute
   '/migration': typeof MigrationRoute
+  '/vote-with-your-feet': typeof VoteWithYourFeetRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/democracy': typeof DemocracyRoute
+  '/direct-democracy': typeof DirectDemocracyRoute
   '/housing': typeof HousingRoute
   '/migration': typeof MigrationRoute
+  '/vote-with-your-feet': typeof VoteWithYourFeetRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/democracy' | '/housing' | '/migration'
+  fullPaths:
+    | '/'
+    | '/direct-democracy'
+    | '/housing'
+    | '/migration'
+    | '/vote-with-your-feet'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/democracy' | '/housing' | '/migration'
-  id: '__root__' | '/' | '/democracy' | '/housing' | '/migration'
+  to:
+    | '/'
+    | '/direct-democracy'
+    | '/housing'
+    | '/migration'
+    | '/vote-with-your-feet'
+  id:
+    | '__root__'
+    | '/'
+    | '/direct-democracy'
+    | '/housing'
+    | '/migration'
+    | '/vote-with-your-feet'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DemocracyRoute: typeof DemocracyRoute
+  DirectDemocracyRoute: typeof DirectDemocracyRoute
   HousingRoute: typeof HousingRoute
   MigrationRoute: typeof MigrationRoute
+  VoteWithYourFeetRoute: typeof VoteWithYourFeetRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,11 +104,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/democracy': {
-      id: '/democracy'
-      path: '/democracy'
-      fullPath: '/democracy'
-      preLoaderRoute: typeof DemocracyRouteImport
+    '/direct-democracy': {
+      id: '/direct-democracy'
+      path: '/direct-democracy'
+      fullPath: '/direct-democracy'
+      preLoaderRoute: typeof DirectDemocracyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/housing': {
@@ -99,14 +125,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MigrationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/vote-with-your-feet': {
+      id: '/vote-with-your-feet'
+      path: '/vote-with-your-feet'
+      fullPath: '/vote-with-your-feet'
+      preLoaderRoute: typeof VoteWithYourFeetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DemocracyRoute: DemocracyRoute,
+  DirectDemocracyRoute: DirectDemocracyRoute,
   HousingRoute: HousingRoute,
   MigrationRoute: MigrationRoute,
+  VoteWithYourFeetRoute: VoteWithYourFeetRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
