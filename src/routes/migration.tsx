@@ -75,20 +75,24 @@ const sections = [
         image: asset("/card-tax.jpg"),
         imageAlt: "A unit chart: a small cluster of dots beside a much larger red field.",
         body: "Tax money has to be worth something to the people who pay it. It is not, when it goes to other nations and to people who never paid in. Waste and fraud have to be punished. Start there. The taxpayer decides what the money is for. What is not acceptable is against the law.",
+        meta: "One-time research by Grokbot.",
+        metaLinkText: "Open the research",
       },
       {
         title: "Violence",
         image: asset("/card-offenders.jpg"),
         imageAlt: "A few dots beside a tall stack of marks. A small group, most of the harm.",
         body: "Repeat offenders have to be dealt with. So do the judges and prosecutors who let them back on the street. They leave them out after a killing or a gang rape. They make everyone look bad. They create the harm. This is common sense. Punish both.",
+        meta: "One-time research by Grokbot.",
+        metaLinkText: "Open the research",
       },
     ],
   },
 ] as const;
 
 function Home() {
-  const [researchOpen, setResearchOpen] = useState<"visa" | "citizenship" | "deportation" | "remigration" | null>(null);
-  const [productOpen, setProductOpen] = useState<"deportation" | "remigration" | "visa" | null>(null);
+  const [researchOpen, setResearchOpen] = useState<"visa" | "citizenship" | "deportation" | "remigration" | "money" | "violence" | null>(null);
+  const [productOpen, setProductOpen] = useState<"deportation" | "remigration" | "visa" | "isa" | null>(null);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
@@ -108,7 +112,7 @@ function Home() {
             Adorno <span className="text-accent">Thinks and Thanks</span>
           </p>
           <p className="shrink-0 text-xs tracking-[0.14em] text-accent uppercase">
-            Draft v0.4 · 19 November 2026
+            Draft v0.5 · 4 December 2026
           </p>
         </header>
 
@@ -185,6 +189,10 @@ function Home() {
                                 ? "remigration"
                                 : card.title === "Second-class citizenship"
                                 ? "citizenship"
+                                : card.title === "Money"
+                                ? "money"
+                                : card.title === "Violence"
+                                ? "violence"
                                 : "visa"
                             )
                           }
@@ -214,6 +222,17 @@ function Home() {
                             : card.title === "Remigration"
                             ? products.remigration.tease
                             : products.visa.tease}
+                        </button>
+                      </div>
+                    ) : null}
+                    {card.title === "World-class work visa" ? (
+                      <div className="mt-3 border-t border-border pt-2 text-xs text-muted">
+                        <p className="font-medium tracking-wider text-accent uppercase">Final product</p>
+                        <button
+                          onClick={() => setProductOpen("isa")}
+                          className="mt-1 block text-left text-fg underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                        >
+                          {products.isa.tease}
                         </button>
                       </div>
                     ) : null}

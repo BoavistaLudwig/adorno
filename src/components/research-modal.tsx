@@ -114,6 +114,34 @@ const remigrationResearch: ResearchEntry[] = [
   },
 ];
 
+const moneyResearch: ResearchEntry[] = [
+  {
+    timestamp: "4 December 2026",
+    title: "One-time run: punishments that already exist",
+    items: [
+      "Misuse of public money is already a crime. The open question is the suitable punishment, and whether it is used.",
+      "United States: embezzlement of public funds (18 U.S.C. § 641) carries up to 10 years when the amount is over $1,000. Bribery of a public official carries up to 15 years. Extortion under the Hobbs Act carries up to 20 years.",
+      "Spain: malversación (embezzlement of public property) is 2 to 6 years plus disqualification from office. Aggravated cases (serious harm, or over €50,000) are 4 to 8 years, with longer disqualification.",
+      "United Kingdom: fraud against the government under the Fraud Act 2006 carries up to 10 years. Canada: fraud on the government (Criminal Code s. 121) carries up to 5 years. Germany: subsidy fraud (§ 264) carries up to 5 years.",
+      "The pattern is the same. Prison, a fine, and removal from office. The suitable punishment is not a new invention. It is using the one that already exists, and applying it to the people who spend taxpayer money on those who never paid in.",
+    ],
+  },
+];
+
+const violenceResearch: ResearchEntry[] = [
+  {
+    timestamp: "4 December 2026",
+    title: "One-time run: have judges been punished for releasing repeat offenders?",
+    items: [
+      "No established practice in the Western world jails a judge for releasing a repeat offender who then kills or rapes. Judicial immunity is the rule. Discipline, censure, and removal exist, and are rarely used for a release decision.",
+      "The United States has a live proposal, not a law. The Judicial Accountability for Irresponsible Leniency Act (JAIL Act, 2026) would strip immunity so victims can sue a judge who released a violent repeat offender who then committed another violent crime.",
+      "A public proposal called 'three strikes for judges' would escalate from discipline to prosecution after repeated releases that lead to serious harm. It is not law anywhere.",
+      "The cases that fuel the question are public. Releases of people with dozens of prior arrests, followed by a killing. The judge is not charged. The offender is.",
+      "The gap is the point. The offender is punished. The person who put them back on the street is not. That is the conversation this card starts.",
+    ],
+  },
+];
+
 export function ResearchModal({
   open,
   onClose,
@@ -121,7 +149,7 @@ export function ResearchModal({
 }: {
   open: boolean;
   onClose: () => void;
-  topic: "visa" | "citizenship" | "housing" | "deportation" | "remigration";
+  topic: "visa" | "citizenship" | "housing" | "deportation" | "remigration" | "money" | "violence";
 }) {
   if (!open) return null;
 
@@ -136,6 +164,10 @@ export function ResearchModal({
       ? deportationResearch
       : topic === "remigration"
       ? remigrationResearch
+      : topic === "money"
+      ? moneyResearch
+      : topic === "violence"
+      ? violenceResearch
       : [];
 
   const heading =
@@ -147,7 +179,13 @@ export function ResearchModal({
       ? "Housing cost comparison"
       : topic === "deportation"
       ? "Deportation"
-      : "Remigration";
+      : topic === "remigration"
+      ? "Remigration"
+      : topic === "money"
+      ? "Money"
+      : "Violence";
+
+  const oneTime = topic === "money" || topic === "violence";
 
   return (
     <div
@@ -161,13 +199,15 @@ export function ResearchModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs tracking-[0.16em] text-accent uppercase">
-              Ongoing research
+              {oneTime ? "One-time research" : "Ongoing research"}
             </p>
             <h2 className="mt-1 font-display text-2xl font-medium text-fg">
               {heading}
             </h2>
             <p className="mt-1 text-sm text-muted">
-              Collected by Grokbot. Each block is one research run.
+              {oneTime
+                ? "A single run by Grokbot. Noted and initiated."
+                : "Collected by Grokbot. Each block is one research run."}
             </p>
           </div>
           <button
@@ -201,7 +241,9 @@ export function ResearchModal({
         </div>
 
         <p className="mt-8 text-xs text-muted">
-          Future runs will append new timestamped blocks. This is a first draft of the research layer.
+          {oneTime
+            ? "One run. The conversation starts here."
+            : "Future runs will append new timestamped blocks. This is a first draft of the research layer."}
         </p>
       </div>
     </div>

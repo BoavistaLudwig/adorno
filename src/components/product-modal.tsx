@@ -4,7 +4,7 @@ type Product = {
   body: string[];
 };
 
-export const products: Record<"deportation" | "remigration" | "visa", Product> = {
+export const products: Record<"deportation" | "remigration" | "visa" | "isa", Product> = {
   deportation: {
     title: "Deportation insurance",
     tease: "An insurance fee on entry that covers removal.",
@@ -32,6 +32,15 @@ export const products: Record<"deportation" | "remigration" | "visa", Product> =
       "No welfare, no vote, no automatic naturalization. Written so no later government can mass-naturalize the cohort to change the electorate.",
     ],
   },
+  isa: {
+    title: "Work visa as an income share",
+    tease: "No upfront fee. The worker pays a share of income.",
+    body: [
+      "The employer does not buy the visa. The worker takes the place and pays a fixed share of earned income for a fixed term.",
+      "Nothing is due until income is earned. If the job fails or income falls below a floor, the share stops. A cap ends the obligation.",
+      "Same rules as the bought visa: no welfare, no vote, no automatic naturalization. Deportation insurance still required. Remigration if it fails.",
+    ],
+  },
 };
 
 export function ProductModal({
@@ -41,7 +50,7 @@ export function ProductModal({
 }: {
   open: boolean;
   onClose: () => void;
-  topic: "deportation" | "remigration" | "visa" | null;
+  topic: "deportation" | "remigration" | "visa" | "isa" | null;
 }) {
   if (!open || !topic) return null;
   const product = products[topic];

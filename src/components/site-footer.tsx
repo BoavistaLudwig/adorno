@@ -40,7 +40,7 @@ export function SiteFooter() {
           className="underline decoration-border underline-offset-4 hover:text-accent"
           activeProps={{ className: "text-fg" }}
         >
-          Vote with your feet
+          Vote With Your Feet
         </Link>
       </nav>
     </footer>
