@@ -142,6 +142,40 @@ const violenceResearch: ResearchEntry[] = [
   },
 ];
 
+const autonomousResearch: ResearchEntry[] = [
+  {
+    timestamp: "6 December 2026",
+    title: "Europe — tracked brands",
+    items: [
+      "No European motorhome brand has announced a fully autonomous motorhome or a date for one.",
+      "Driver assistance arrives through the chassis, not through the body builder. Hymer offers Mercedes Sprinter light and radar systems: lane keeping, distance, crosswind. Renault Master, used by Ahorn Camp and produced at Erwin Hymer, carries ADAS as standard.",
+      "Erwin Hymer Group and Ahorn Camp signed a five-year production agreement in March 2025. Vehicles are built at the San Casciano plant on the new Renault Master. Safety is framed as ADAS and an intelligent braking system, not as autonomy.",
+      "The tracked groups — Erwin Hymer, Trigano, Knaus Tabbert, Rapido, Pilote, Swift — have no public partnership with an autonomous-driving company and no announced date.",
+    ],
+  },
+  {
+    timestamp: "6 December 2026",
+    title: "United States",
+    items: [
+      "No dedicated motorhome autonomy programme from Thor, Forest River or Winnebago in the current public record. Placeholder until the next regional run.",
+    ],
+  },
+  {
+    timestamp: "6 December 2026",
+    title: "Asia",
+    items: [
+      "No dedicated motorhome autonomy programme from Chinese homologated brands in the current public record. Placeholder until the next regional run.",
+    ],
+  },
+  {
+    timestamp: "6 December 2026",
+    title: "Rest of the world",
+    items: [
+      "No dedicated motorhome autonomy programme in the current public record. Placeholder until the next regional run.",
+    ],
+  },
+];
+
 export function ResearchModal({
   open,
   onClose,
@@ -149,7 +183,7 @@ export function ResearchModal({
 }: {
   open: boolean;
   onClose: () => void;
-  topic: "visa" | "citizenship" | "housing" | "deportation" | "remigration" | "money" | "violence";
+  topic: "visa" | "citizenship" | "housing" | "deportation" | "remigration" | "money" | "violence" | "autonomous";
 }) {
   if (!open) return null;
 
@@ -168,6 +202,8 @@ export function ResearchModal({
       ? moneyResearch
       : topic === "violence"
       ? violenceResearch
+      : topic === "autonomous"
+      ? autonomousResearch
       : [];
 
   const heading =
@@ -183,6 +219,8 @@ export function ResearchModal({
       ? "Remigration"
       : topic === "money"
       ? "Money"
+      : topic === "autonomous"
+      ? "Autonomous driving"
       : "Violence";
 
   const oneTime = topic === "money" || topic === "violence";

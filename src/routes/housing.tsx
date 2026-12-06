@@ -3,6 +3,7 @@ import { useState } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { asset } from "@/lib/asset";
 import { ResearchModal } from "@/components/research-modal";
+import { DataModal } from "@/components/data-modal";
 
 export const Route = createFileRoute("/housing")({ component: Home });
 
@@ -18,12 +19,16 @@ const sections = [
         image: asset("/card-motorhome.jpg"),
         imageAlt: "A basic motorhome with a bed visible and a kettle on a table.",
         body: "A standard motorhome with a bed, kitchen, shower and toilet. Suitable for a single person, a couple or a small family. Available now from European manufacturers and from the first homologated Chinese models. It is cheaper than housing the same people in a conventional apartment, whether the comparison is rent or new construction.",
+        meta: "Data by Grokbot.",
+        metaKind: "data",
       },
       {
         title: "With autonomous driving",
         image: asset("/card-autonomous.jpg"),
         imageAlt: "A normal motorhome beside a larger pill-shaped autonomous unit marked approximately 12 metres.",
         body: "Autonomous driving removes the need for a special licence. The legal maximum in Europe is 12 m long, 2.55 m wide and 4 m high. The cockpit space is freed and the vehicle can navigate around bridges and bottlenecks. Larger units become practical. This change can arrive quickly.",
+        meta: "Ongoing research by Grokbot.",
+        metaKind: "autonomous",
       },
     ],
   },
@@ -73,22 +78,24 @@ const sections = [
 ] as const;
 
 function Home() {
-  const [researchOpen, setResearchOpen] = useState(false);
+  const [researchOpen, setResearchOpen] = useState<"housing" | "autonomous" | null>(null);
+  const [dataOpen, setDataOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <ResearchModal
-        open={researchOpen}
-        onClose={() => setResearchOpen(false)}
-        topic="housing"
+        open={researchOpen !== null}
+        onClose={() => setResearchOpen(null)}
+        topic={researchOpen || "housing"}
       />
+      <DataModal open={dataOpen} onClose={() => setDataOpen(false)} />
       <main className="mx-auto max-w-5xl px-5 pt-8 pb-20 sm:px-6">
         <header className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
           <p className="font-display text-lg leading-none text-fg">
             Adorno <span className="text-accent">Thinks and Thanks</span>
           </p>
           <p className="shrink-0 text-xs tracking-[0.14em] text-accent uppercase">
-            Draft v0.3 · 20 November 2026
+            Draft v0.4 · 6 December 2026
           </p>
         </header>
 
@@ -178,9 +185,23 @@ function Home() {
                     {"meta" in card && card.meta ? (
                       <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1 border-t border-border pt-2 text-xs text-muted">
                         <span>{card.meta}</span>
-                        {"metaLink" in card && card.metaLink ? (
+                        {"metaKind" in card && card.metaKind === "data" ? (
                           <button
-                            onClick={() => setResearchOpen(true)}
+                            onClick={() => setDataOpen(true)}
+                            className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                          >
+                            Open the data
+                          </button>
+                        ) : "metaKind" in card && card.metaKind === "autonomous" ? (
+                          <button
+                            onClick={() => setResearchOpen("autonomous")}
+                            className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+                          >
+                            Open the research
+                          </button>
+                        ) : "metaLink" in card && card.metaLink ? (
+                          <button
+                            onClick={() => setResearchOpen("housing")}
                             className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
                           >
                             {card.metaLinkText || "Open the research"}
