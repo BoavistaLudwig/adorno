@@ -37,6 +37,7 @@ const sections = [
     title: "For whom?",
     intro:
       "A practical alternative for people priced out of cities and for people who arrived for work. Not a downgrade. A way to find the right place.",
+    cost: true,
     cards: [
       {
         title: "For migrants",
@@ -54,24 +55,21 @@ const sections = [
   },
   {
     letter: "C",
-    title: "What the government can do",
+    title: "Who builds this",
     intro:
-      "Cheaper than building or renting brick-and-mortar housing, and an alternative use for idle factories.",
+      "Industry can pivot production. Entrepreneurs can build the places and the services a mobile population needs.",
     cards: [
-      {
-        title: "The cost",
-        image: asset("/card-cost.jpg"),
-        imageAlt: "A tall stack of coins beside an apartment block, and a small stack beside a motorhome.",
-        body: "cost-visual",
-        meta: "Ongoing research by Grokbot.",
-        metaLink: "https://grok.com/bot/5aca225c-e468-4e96-a206-2aec9b85a631",
-        metaLinkText: "Open the research",
-      },
       {
         title: "Industry plan B",
         image: asset("/card-factory.jpg"),
         imageAlt: "A car assembly line turning into motorhomes.",
         body: "Existing automotive plants can be refurbished and workers retrained. Motorhome production is a natural pivot when passenger-car volumes fall. Initial volumes can be filled by imports from China while European capacity comes online. The result is preserved employment and a mobile housing stock.",
+      },
+      {
+        title: "Entrepreneurs",
+        image: asset("/card-entrepreneurs.jpg"),
+        imageAlt: "Marked parking bays with motorhomes and a small service unit.",
+        body: "Parking that works like a workspace. Spots inside cities, near cities, or outdoors, placed by work, schools, regional jobs, or the season. Security for those spots. Services that follow the road: maintenance, supplies, mobile schools. If people are not fixed to one place — migrants, the young, the elderly, families — the services move with them. Entrepreneurs take that.",
       },
     ],
   },
@@ -155,31 +153,7 @@ function Home() {
                       alt={card.imageAlt}
                       className="mt-3 aspect-[3/2] w-full rounded-md border border-border object-cover"
                     />
-                    {card.body === "cost-visual" ? (
-                      <div className="mt-3 space-y-3 text-sm leading-relaxed text-fg">
-                        <p>
-                          For a single person, a couple, or a couple with a first child the government faces a choice. A fixed apartment ties them to the jobs within reach of that neighbourhood. A motorhome lets them search for work and for the place where they are more likely to settle and earn. The second path gets people into employment faster.
-                        </p>
-                        <p className="text-xs font-medium tracking-[0.16em] text-accent uppercase">
-                          What the government pays each month
-                        </p>
-                        <p className="mt-2">
-                          Apartment rent reflects typical build cost of roughly 200,000 €. Motorhome rent applies the same logic to a 50,000 € unit bought in bulk by a specialist provider that also handles maintenance.
-                        </p>
-                        <div className="grid grid-cols-2 gap-3 text-center">
-                          <div className="rounded-md border border-border bg-bg p-3">
-                            <p className="text-xs tracking-wider text-muted uppercase">Fixed city apartment</p>
-                            <p className="mt-1 font-display text-xl font-medium">1,300 €/mo</p>
-                            <p className="mt-1 text-xs text-muted">limited to local jobs</p>
-                          </div>
-                          <div className="rounded-md border border-accent bg-bg p-3">
-                            <p className="text-xs tracking-wider text-accent uppercase">Motorhome rental</p>
-                            <p className="mt-1 font-display text-xl font-medium">~400 €/mo</p>
-                            <p className="mt-1 text-xs text-muted">free to find work</p>
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
+                    {card.body === "cost-visual" ? null : (
                       <p className="mt-3 text-sm leading-relaxed text-fg">{card.body}</p>
                     )}
                     {"meta" in card && card.meta ? (
@@ -212,6 +186,26 @@ function Home() {
                   </article>
                 ))}
               </div>
+              {"cost" in section && section.cost ? (
+                <aside className="mt-4 max-w-2xl border-l-2 border-accent bg-surface px-4 py-3">
+                  <p className="text-xs font-medium tracking-[0.16em] text-accent uppercase">The cost</p>
+                  <p className="mt-1 text-sm leading-relaxed text-fg">
+                    Apartment rent reflects a typical build cost of roughly 200,000 €. Motorhome rent applies the same logic to a 50,000 € unit bought in bulk by a specialist provider that also handles maintenance.
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-3 text-center">
+                    <div className="rounded-md border border-border bg-bg p-3">
+                      <p className="text-xs tracking-wider text-muted uppercase">Fixed city apartment</p>
+                      <p className="mt-1 font-display text-xl font-medium">1,300 €/mo</p>
+                      <p className="mt-1 text-xs text-muted">limited to local jobs</p>
+                    </div>
+                    <div className="rounded-md border border-accent bg-bg p-3">
+                      <p className="text-xs tracking-wider text-accent uppercase">Motorhome rental</p>
+                      <p className="mt-1 font-display text-xl font-medium">~400 €/mo</p>
+                      <p className="mt-1 text-xs text-muted">free to find work</p>
+                    </div>
+                  </div>
+                </aside>
+              ) : null}
             </section>
           ))}
         </div>
