@@ -52,7 +52,7 @@ export function DataModal({ open, onClose }: { open: boolean; onClose: () => voi
         <div className="flex items-start justify-between gap-4 border-b border-border px-6 py-4">
           <div>
             <p className="text-xs tracking-[0.16em] text-accent uppercase">Data</p>
-            <h2 className="mt-1 font-display text-2xl font-medium text-fg">The default motorhome</h2>
+            <h2 className="mt-1 font-display text-2xl font-medium text-fg">The standard motorhome</h2>
             <p className="mt-1 text-sm text-muted">European brands, prices, and the stack. Seeded 6 December 2026. Weekly updates follow.</p>
           </div>
           <button onClick={onClose} className="shrink-0 text-sm text-muted hover:text-fg">Close</button>

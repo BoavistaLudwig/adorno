@@ -15,7 +15,7 @@ const sections = [
       "A basic motorhome already exists and is cheaper than placing people in brick-and-mortar housing. Autonomous driving will make a larger version practical.",
     cards: [
       {
-        title: "The default",
+        title: "The standard motorhome",
         image: asset("/card-motorhome.jpg"),
         imageAlt: "A basic motorhome with a bed visible and a kettle on a table.",
         body: "A standard motorhome with a bed, kitchen, shower and toilet. Suitable for a single person, a couple or a small family. Available now from European manufacturers and from the first homologated Chinese models. It is cheaper than housing the same people in a conventional apartment, whether the comparison is rent or new construction.",
@@ -23,7 +23,7 @@ const sections = [
         metaKind: "data",
       },
       {
-        title: "With autonomous driving",
+        title: "The autonomous motorhome",
         image: asset("/card-autonomous.jpg"),
         imageAlt: "A normal motorhome beside a larger pill-shaped autonomous unit marked approximately 12 metres.",
         body: "Autonomous driving removes the need for a special licence. The legal maximum in Europe is 12 m long, 2.55 m wide and 4 m high. The cockpit space is freed and the vehicle can navigate around bridges and bottlenecks. Larger units become practical. This change can arrive quickly.",
